@@ -98,7 +98,7 @@ h2{font:600 clamp(18px,4.6vw,20px)/1.4 var(--sans);margin:0 0 40px;letter-spacin
 .gal figure:not(.ph):hover img{filter:brightness(.94)}
 .gal .ph span{position:absolute;inset:0;display:grid;place-items:center;font:400 12px var(--sans);color:#a59d90;letter-spacing:.08em}
 .gal figure:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(241,236,228,.97);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}
+.lb{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}
 .lb.on{opacity:1;visibility:visible;transition:opacity .7s var(--ease)}
 .lb-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .lb-track::-webkit-scrollbar{display:none}
@@ -185,9 +185,9 @@ footer{padding:20px 0 72px;font:400 12px var(--sans);color:var(--mute)}
   }, {threshold: .18, rootMargin: '0px 0px -6% 0px'});
   els.forEach(el => io.observe(el));
 
-  /* 갤러리: src에 gallery/ 폴더의 파일명을 넣으면 사진이 들어갑니다. 비워두면 자리 표시만 보여요. */
+  /* 갤러리: src에 gallery/ 폴더의 파일명, pos에 잘리는 위치(가로% 세로%)를 넣으면 사진이 들어갑니다. 비워두면 자리 표시만 보여요. */
   const photos = [
-    {k:'w', src:''}, {k:'p', src:''}, {k:'p', src:''},
+    {k:'w', src:'gallery/01.jpg', pos:'50% 28%'}, {k:'p', src:'gallery/02.jpg', pos:'50% 50%'}, {k:'p', src:'gallery/03.jpg', pos:'50% 60%'},
     {k:'s', src:''}, {k:'s', src:''}, {k:'s', src:''},
     {k:'t', src:''}, {k:'h', src:''},
     {k:'w', src:''}
@@ -195,7 +195,7 @@ footer{padding:20px 0 72px;font:400 12px var(--sans);color:var(--mute)}
   const gal = document.getElementById('gal');
   const real = photos.filter(p => p.src);
   gal.innerHTML = photos.map((p, i) => p.src
-    ? `<figure class="${p.k} rv" tabindex="0" data-i="${real.indexOf(p)}" style="--d:${(i % 3) * .08}s"><img src="${p.src}" alt="웨딩 사진" loading="lazy"></figure>`
+    ? `<figure class="${p.k} rv" tabindex="0" data-i="${real.indexOf(p)}" style="--d:${(i % 3) * .08}s"><img src="${p.src}" alt="웨딩 사진" loading="lazy" style="object-position:${p.pos || '50% 50%'}"></figure>`
     : `<figure class="${p.k} ph rv" style="--d:${(i % 3) * .08}s"><span>PHOTO</span></figure>`).join('');
   gal.querySelectorAll('.rv').forEach(el => io.observe(el));
 
