@@ -64,7 +64,7 @@ img{display:block;max-width:100%}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,45,25,.0),rgba(60,45,25,.22));opacity:0;transition:opacity 2s var(--slow);pointer-events:none}
 .r .shade{background:linear-gradient(270deg,rgba(60,45,25,0),rgba(60,45,25,.22))}
 /* translucent hanji band */
-.band{position:absolute;left:-6px;right:-6px;top:84%;height:84px;margin-top:-42px;z-index:3;display:grid;place-items:center;
+.band{position:absolute;left:-6px;right:-6px;top:calc(76% + 66px);height:84px;margin-top:-42px;z-index:3;display:grid;place-items:center;
   background:url(hanji.png) 0 0/auto 100% repeat-x;
   box-shadow:0 1px 1px rgba(80,60,35,.10),0 6px 10px -6px rgba(80,60,35,.25);
   transition:transform 1.2s var(--slow),opacity 1s ease .2s}
