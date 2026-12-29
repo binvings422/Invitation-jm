@@ -89,6 +89,7 @@ h2{font:600 clamp(18px,4.6vw,20px)/1.4 var(--sans);margin:0 0 40px;letter-spacin
 .gal figure{margin:0;position:relative;overflow:hidden;background:#e7e0d5;cursor:zoom-in}
 .gal figure.ph{cursor:default}
 .gal .w{grid-column:span 6;aspect-ratio:3/2}
+.gal .f{grid-column:span 6;aspect-ratio:4/5}
 .gal .p{grid-column:span 3;aspect-ratio:3/4}
 .gal .s{grid-column:span 2;aspect-ratio:1}
 .gal .t{grid-column:span 4;aspect-ratio:4/5}
@@ -189,10 +190,10 @@ footer{padding:20px 0 72px;font:400 12px var(--sans);color:var(--mute)}
 
   /* 갤러리: src에 gallery/ 폴더의 파일명, pos에 잘리는 위치(가로% 세로%)를 넣으면 사진이 들어갑니다. 비워두면 자리 표시만 보여요. */
   const photos = [
-    {k:'w', src:'gallery/01.jpg', pos:'50% 28%'}, {k:'p', src:'gallery/02.jpg', pos:'50% 50%'}, {k:'p', src:'gallery/03.jpg', pos:'50% 60%'},
-    {k:'s', src:''}, {k:'s', src:''}, {k:'s', src:''},
-    {k:'t', src:''}, {k:'h', src:''},
-    {k:'w', src:''}
+    {k:'f', src:'gallery/04.jpg', pos:'50% 30%'},
+    {k:'p', src:'gallery/02.jpg', pos:'50% 50%'}, {k:'p', src:'gallery/06.jpg', pos:'50% 45%'},
+    {k:'w', src:'gallery/05.jpg', pos:'60% 58%'},
+    {k:'p', src:'gallery/01.jpg', pos:'50% 40%'}, {k:'p', src:'gallery/03.jpg', pos:'50% 60%'}
   ];
   const gal = document.getElementById('gal');
   const real = photos.filter(p => p.src);
