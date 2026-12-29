@@ -64,14 +64,14 @@ img{display:block;max-width:100%}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,45,25,.0),rgba(60,45,25,.22));opacity:0;transition:opacity 2s var(--slow);pointer-events:none}
 .r .shade{background:linear-gradient(270deg,rgba(60,45,25,0),rgba(60,45,25,.22))}
 /* translucent hanji band */
-.band{position:absolute;left:-6px;right:-6px;top:calc(76% + 66px);height:84px;margin-top:-42px;z-index:3;display:grid;place-items:center;
+.band{position:absolute;left:-6px;right:-6px;top:calc(76% + 24px);height:67px;margin-top:0;z-index:3;display:grid;place-items:center;
   background:url(hanji.png) 0 0/auto 100% repeat-x;
   box-shadow:0 1px 1px rgba(80,60,35,.10),0 6px 10px -6px rgba(80,60,35,.25);
   transition:transform 1.2s var(--slow),opacity 1s ease .2s}
-.band img{width:86%;height:auto;opacity:.93;mix-blend-mode:multiply}
+.band img{width:80%;height:auto;opacity:.93;mix-blend-mode:multiply}
 .band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(80,60,35,.10),rgba(80,60,35,0))}
 .band::before{left:6px}.band::after{right:6px;transform:scaleX(-1)}
-.hint{position:absolute;left:0;right:0;bottom:max(26px,calc(env(safe-area-inset-bottom) + 12px));text-align:center;font:500 10.5px/1 var(--sans);letter-spacing:.26em;color:#6f675a;z-index:5;animation:pulse 2.6s ease-in-out infinite;transition:opacity .4s}
+.hint{position:absolute;left:0;right:0;bottom:max(26px,calc(env(safe-area-inset-bottom) + 12px));text-align:center;font:500 10.5px/1 var(--sans);letter-spacing:.12em;color:#6f675a;z-index:5;animation:pulse 2.6s ease-in-out infinite;transition:opacity .4s}
 @keyframes pulse{50%{opacity:.35}}
 #gate button{all:unset;position:absolute;inset:0;z-index:6;cursor:pointer}
 #gate button:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
