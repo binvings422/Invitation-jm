@@ -73,6 +73,8 @@ img{display:block;max-width:100%}
 @keyframes pulse{50%{opacity:.35}}
 #gate button{all:unset;position:absolute;inset:0;z-index:6;cursor:pointer}
 #gate button:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
+.l .shade{--x:100%}.r .shade{--x:0%}
+.shade{-webkit-mask:radial-gradient(var(--rx) var(--ry) at var(--x) var(--wy),transparent 98.5%,#000 100%);mask:radial-gradient(var(--rx) var(--ry) at var(--x) var(--wy),transparent 98.5%,#000 100%)}
 #gate.open .hint{opacity:0}
 #gate.open .band{transform:translateY(140%);opacity:0}
 #gate.open .leaf.l{transform:rotateY(-118deg);transition-delay:.6s}
