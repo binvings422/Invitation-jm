@@ -44,7 +44,7 @@ img{display:block;max-width:100%}
 
 <!-- ============ OPENING: gatefold card ============ -->
 <style>
-#gate{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;align-items:center;
+#gate{cursor:pointer;-webkit-tap-highlight-color:transparent;position:fixed;inset:0;z-index:100;display:flex;justify-content:center;align-items:center;
   background:radial-gradient(120% 80% at 50% 40%,#efe9df 0%,#e2dacd 70%,#d8cfc0 100%);transition:opacity 1.1s ease 2.6s}
 #gate .card{position:relative;width:min(100%,480px);height:100%;perspective:2200px;transform-style:preserve-3d;
   transition:transform 2.4s var(--slow)}
@@ -363,6 +363,11 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     setTimeout(() => gate.classList.add('gone'), 3900);
   };
   setTimeout(open, 5000);
+  gate.addEventListener('click', open);
+  addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } });
+  let ty = 0;
+  addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
+  addEventListener('touchmove', e => { if (!opened && ty - e.touches[0].clientY > 30) open(); }, {passive: true});
 
   /* calendar + countdown */
   const g = document.getElementById('calG');
