@@ -98,8 +98,6 @@ img{display:block;max-width:100%}
     <div class="leaf r"><div class="back"></div><div class="face"></div><div class="shade"></div></div>
     <div class="band"><img src="band-title.png" alt="Many waters cannot quench love; Jung-eun &amp; Moses, rivers cannot sweep it away. (Song 8:7)"></div>
   </div>
-  <p class="hint">TAP TO OPEN</p>
-  <button id="openBtn" aria-label="청첩장 열기"></button>
 </div>
 
 <main>
@@ -364,13 +362,7 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     setTimeout(() => { document.body.classList.remove('locked'); scrollTo(0, 0); watch(); }, 3000);
     setTimeout(() => gate.classList.add('gone'), 3900);
   };
-  document.getElementById('openBtn').addEventListener('click', open);
-  addEventListener('wheel', open, {once: true, passive: true});
-  addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown')) { e.preventDefault(); open(); } });
-  let ty = 0;
-  addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
-  addEventListener('touchmove', e => { if (!opened && ty - e.touches[0].clientY > 30) open(); }, {passive: true});
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { gate.addEventListener('click', () => gate.classList.add('gone')); }
+  setTimeout(open, 5000);
 
   /* calendar + countdown */
   const g = document.getElementById('calG');
